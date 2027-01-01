@@ -1,0 +1,147 @@
++*In[3]:*+
+[source, ipython3]
+----
+students = [
+    {"Name": "Anu", "Mark": 85},
+    {"Name": "Bala", "Mark": 72},
+    {"Name": "Charu", "Mark": 90},
+    {"Name": "Divya", "Mark": 65}
+]
+
+for student in students:
+    print(student)
+
+names = ["Anu", "Bala", "Charu", "Divya"]
+
+subjects = ("Python", "Mathematics", "Data Science")
+
+print("\nStudent Names:", names)
+print("Subjects:", subjects)
+----
+
+
++*Out[3]:*+
+----
+{'Name': 'Anu', 'Mark': 85}
+{'Name': 'Bala', 'Mark': 72}
+{'Name': 'Charu', 'Mark': 90}
+{'Name': 'Divya', 'Mark': 65}
+
+Student Names: ['Anu', 'Bala', 'Charu', 'Divya']
+Subjects: ('Python', 'Mathematics', 'Data Science')
+----
+
+
++*In[4]:*+
+[source, ipython3]
+----
+import pandas as pd
+
+data = {
+    "Name": ["Anu", "Bala", "Charu", "Divya"],
+    "Mark": [85, 72, 90, 65],
+    "Age": [19, 20, 19, 21]
+}
+
+df = pd.DataFrame(data)
+
+df.to_csv("students.csv", index=False)
+
+dataset = pd.read_csv("students.csv")
+
+print("First Five Rows:")
+print(dataset.head())
+
+print("\nNumber of Rows and Columns:")
+print(dataset.shape)
+
+print("\nColumn Names:")
+print(dataset.columns)
+
+print("\nData Types:")
+print(dataset.dtypes)
+
+----
+
+
++*Out[4]:*+
+----
+First Five Rows:
+    Name  Mark  Age
+0    Anu    85   19
+1   Bala    72   20
+2  Charu    90   19
+3  Divya    65   21
+
+Number of Rows and Columns:
+(4, 3)
+
+Column Names:
+Index(['Name', 'Mark', 'Age'], dtype='str')
+
+Data Types:
+Name      str
+Mark    int64
+Age     int64
+dtype: object
+----
+
+
++*In[5]:*+
+[source, ipython3]
+----
+import pandas as pd
+
+data = {
+    "Name": ["Anu", "Bala", "Charu", "Anu", "Divya", "Esha"],
+    "Mark": [85, 72, None, 85, 65, 110],
+    "Age": [19, 20, 19, 19, None, 21]
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+print(df)
+
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+print("\nDuplicate Records:")
+print(df.duplicated().sum())
+
+print("\nInconsistent Marks:")
+print(df[(df["Mark"] < 0) | (df["Mark"] > 100)])
+----
+
+
++*Out[5]:*+
+----
+Original Dataset:
+    Name   Mark   Age
+0    Anu   85.0  19.0
+1   Bala   72.0  20.0
+2  Charu    NaN  19.0
+3    Anu   85.0  19.0
+4  Divya   65.0   NaN
+5   Esha  110.0  21.0
+
+Missing Values:
+Name    0
+Mark    1
+Age     1
+dtype: int64
+
+Duplicate Records:
+1
+
+Inconsistent Marks:
+   Name   Mark   Age
+5  Esha  110.0  21.0
+----
+
+
++*In[ ]:*+
+[source, ipython3]
+----
+
+----
